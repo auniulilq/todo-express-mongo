@@ -1,0 +1,89 @@
+{
+	"info": {
+		"_postman_id": "0b518e5b-5256-44b7-8eba-07a50d619071",
+		"name": "ToDo API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json",
+		"_exporter_id": "33655705"
+	},
+	"item": [
+		{
+			"name": "Auth",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"if (pm.response.code === 200 || pm.response.code === 201) {\r",
+							"  const data = pm.response.json();\r",
+							"  if (data.token) {\r",
+							"    pm.environment.set(\"token\", data.token);\r",
+							"    console.log(\"✅ Token saved to environment\");\r",
+							"  }\r",
+							"}"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": {
+						"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4ZjFlODJiMzE2ZjM1NWQxNmUxYTQ3ZCIsImlhdCI6MTc2MDY4NDA5OCwiZXhwIjoxNzYxMjg4ODk4fQ.GJlssAcsyWNN2I2k0_P0lp7GtVBbdrYW6abNNF_ZL5Y"
+					}
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4ZjFlODJiMzE2ZjM1NWQxNmUxYTQ3ZCIsImlhdCI6MTc2MDY4NDA5OCwiZXhwIjoxNzYxMjg4ODk4fQ.GJlssAcsyWNN2I2k0_P0lp7GtVBbdrYW6abNNF_ZL5Y",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \r\n  \"email\": \"usertest@example.com\",\r\n  \"password\": \"password123\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "http://localhost:3000/api/auth/login"
+			},
+			"response": []
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": {
+			"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4ZjFlMDYzMzE2ZjM1NWQxNmUxYTQ3MCIsImlhdCI6MTc2MDY4MjcxOCwiZXhwIjoxNzYxMjg3NTE4fQ.z2UcEpuIAK8IQZpueee7kqbgEqGalKfSIT9_W-K5gt8"
+		}
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	]
+}
